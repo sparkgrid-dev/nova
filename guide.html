@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>User guide · Nova Gold Desk</title>
+<meta name="description" content="How to install Nova Gold Desk, connect MetaTrader 5, use her every day, keep her running and fix common problems.">
+<meta name="theme-color" content="#070a24">
+<meta property="og:title" content="Nova Gold Desk">
+<meta property="og:description" content="Your AI co-pilot for trading gold in MetaTrader 5.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232bb8ff'/%3E%3Cstop offset='1' stop-color='%238b5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#060920; --deep:#0c1238; --ink:#eef2ff; --soft:#bcc5ec; --faint:#8b95c6;
+  --cyan:#3fd8ff; --violet:#8b5cff; --pink:#ff5cd1; --gold:#f5c66b; --gold-hi:#ffe3a3; --up:#3df5a5; --down:#ff6f93;
+  --grad:linear-gradient(100deg,#2bb8ff 0%,#8b5cff 55%,#d35cff 100%);
+  --glass:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
+  --panel:linear-gradient(160deg,rgba(26,34,92,.78),rgba(12,17,56,.66));
+  --rim:linear-gradient(140deg,rgba(63,216,255,.7),rgba(139,92,255,.18) 38%,rgba(139,92,255,.12) 62%,rgba(255,92,209,.6));
+  --edge:rgba(170,186,255,.18);
+  --ease-out:cubic-bezier(.16,1,.3,1);        /* slow out */
+  --ease-in-out:cubic-bezier(.65,0,.35,1);    /* slow in and slow out */
+  --spring:cubic-bezier(.34,1.56,.64,1);      /* overshoot: follow-through */
+  --snap:140ms;                               /* snappy UI timing */
+  --d:'Saira',system-ui,sans-serif; --t:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--t);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:12px}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1000px 700px at 82% -8%,rgba(139,92,255,.42),transparent 60%),
+             radial-gradient(900px 700px at -12% 28%,rgba(43,184,255,.22),transparent 60%),
+             radial-gradient(900px 650px at 55% 115%,rgba(255,92,209,.16),transparent 62%),
+             linear-gradient(180deg,#0a0e2e,#060920 40%,#070a26)}
+.orb{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
+.orb.a{width:10px;height:10px;left:12%;top:22%;background:var(--cyan);box-shadow:0 0 30px 8px rgba(63,216,255,.5)}
+.orb.b{width:7px;height:7px;right:18%;top:64%;background:var(--pink);box-shadow:0 0 26px 6px rgba(255,92,209,.5)}
+.orb.c{width:6px;height:6px;left:46%;top:12%;background:#fff;box-shadow:0 0 22px 6px rgba(139,92,255,.6)}
+.sky::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(120,150,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0,#000 30%,transparent 75%)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;padding:10px 16px;background:var(--cyan);color:#05121a;border-radius:10px;z-index:99}
+.skip:focus{left:12px}
+
+/* glass panels with Nova's HUD corners (her dashboard's signature) */
+.glass{position:relative;border:1px solid transparent;border-radius:22px;
+  background:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),rgba(140,200,255,.10),transparent 45%) padding-box,var(--panel) padding-box,var(--rim) border-box;
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.35),0 40px 80px -40px rgba(0,0,0,.95),0 0 60px -30px rgba(139,92,255,.55)}
+.hud::before,.hud::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none}
+.hud::before{top:-1px;left:-1px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan);border-top-left-radius:22px;filter:drop-shadow(0 0 6px var(--cyan))}
+.hud::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--pink);border-right:2px solid var(--pink);border-bottom-right-radius:22px;filter:drop-shadow(0 0 6px var(--pink))}
+
+/* ---------- buttons: big targets (Fitts), squash & stretch, instant feedback (Doherty) ---------- */
+.btn{--h:54px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 28px;
+  border-radius:999px;border:0;font:700 16.5px/1 var(--t);text-decoration:none;cursor:pointer;white-space:nowrap;
+  color:#fff;background:var(--grad);text-shadow:0 1px 0 rgba(30,10,80,.35);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(40,10,110,.35) inset,0 14px 34px -12px rgba(63,216,255,.65),0 6px 22px -10px rgba(211,92,255,.7);
+  transition:transform var(--snap) var(--ease-out),box-shadow .25s,filter .2s;transform-origin:50% 100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(40,10,110,.35) inset,0 22px 40px -12px rgba(63,216,255,.8),0 8px 30px -8px rgba(211,92,255,.8)}
+.btn:active{transform:translateY(1px) scale(1.04,.9);transition-duration:70ms}              /* squash */
+.btn.pop{animation:stretch .42s var(--spring)}                                           /* stretch on release */
+@keyframes rim{to{--ang:360deg}}
+@keyframes stretch{0%{transform:scale(1.04,.9)}45%{transform:scale(.97,1.06)}100%{transform:none}}
+.btn .tip{display:inline-block;width:18px;height:18px;transition:transform .2s var(--ease-out)}
+.btn:hover .tip{animation:windup .5s var(--ease-out) forwards}                           /* anticipation */
+@keyframes windup{0%{transform:none}35%{transform:translateX(-4px)}100%{transform:translateX(4px)}}
+.btn.ghost{color:var(--ink);text-shadow:none;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(170,186,255,.38),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--cyan),0 12px 30px -14px rgba(63,216,255,.6)}
+.btn.busy{pointer-events:none;filter:saturate(.7)}
+.btn.busy::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- nav (Jakob's law: logo left, links, action right) ---------- */
+header{position:sticky;top:10px;z-index:30;margin-top:10px}
+.nav{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 15px var(--d);letter-spacing:.2em;margin-right:auto;min-height:44px}
+.brand i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2bb8ff,#8b5cff);box-shadow:0 0 22px rgba(63,216,255,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.brand span{color:var(--faint);font-weight:600}
+.links{display:flex;gap:2px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;transition:background var(--snap),color var(--snap)}
+.links a:hover,.links a[aria-current=true]{background:rgba(255,255,255,.07);color:#fff}
+.nav .btn{--h:46px;padding:0 22px;font-size:15px}
+.menu{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.05);color:#fff;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:60px 0 190px;min-height:min(820px,92vh)}
+h1{font:800 clamp(46px,5.5vw,80px)/.97 var(--d);letter-spacing:-.02em;margin:0 0 24px;text-shadow:0 2px 30px rgba(63,216,255,.18)}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:7px 14px 7px 10px;border-radius:999px;font-size:14px;font-weight:600;color:#cdeffd;background:rgba(63,216,255,.08);box-shadow:inset 0 0 0 1px rgba(63,216,255,.35)}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+h1 .line{display:block}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--soft);max-width:31ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.req{margin:22px 0 0;font-size:14.5px;color:var(--faint)}
+
+/* 3D stage: solid drawing, one light source (top-left) */
+.stage{position:relative;perspective:1600px;aspect-ratio:1.12}
+.screen{position:absolute;inset:6% -14% auto 4%;border-radius:18px;overflow:hidden;transform-style:preserve-3d;
+  transform:rotateY(-18deg) rotateX(7deg) rotateZ(1deg);box-shadow:-40px 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(170,186,255,.25);
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%);
+  transition:transform .6s var(--ease-out)}
+.screen img{width:100%}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-38%;height:70%;transform:perspective(700px) rotateX(72deg);transform-origin:50% 0;pointer-events:none;
+  background-image:linear-gradient(rgba(63,216,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,255,.45) 1px,transparent 1px);background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 60% 70% at 50% 0,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 0,#000 20%,transparent 75%);opacity:.55}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(160,230,255,.28) 48%,rgba(255,255,255,.08) 52%,transparent 65%);transform:translateX(-120%)}
+.play .screen::after{animation:sweep 1.4s var(--ease-in-out) 1.25s 1 forwards}
+@keyframes sweep{to{transform:translateX(120%)}}
+.screen .sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 400px at var(--lx,20%) var(--ly,10%),rgba(255,255,255,.16),transparent 60%);mix-blend-mode:screen}
+.card-nova{position:absolute;left:-6%;bottom:-2%;width:205px;padding:10px 10px 12px;border-radius:20px;transform:translateZ(60px)}
+.chip{position:absolute;width:max-content;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:16px;font-size:14.5px;font-weight:600;white-space:nowrap;color:#e7ecff;will-change:transform;transition:transform .5s var(--ease-out)}
+.chip small{display:block;font-size:11.5px;font-weight:600;color:var(--faint);letter-spacing:.02em}
+.chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.chip.wait{left:30%;top:-3%}.chip.wait .dot{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.chip.price{right:-7%;top:38%;padding:10px 18px;font:700 19px var(--d);color:#dff7ff;border-radius:999px}
+.chip.price{box-shadow:0 0 0 1px rgba(63,216,255,.6),0 0 30px -4px rgba(63,216,255,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.chip.oflow{right:-2%;bottom:12%}.chip.oflow .dot{background:var(--up);box-shadow:0 0 12px var(--up)}
+.js .chip{opacity:0}
+.play .chip{animation:chipIn .6s var(--spring) forwards}
+.play .chip.wait{animation-delay:1.35s}.play .chip.price{animation-delay:1.55s}.play .chip.oflow{animation-delay:1.75s}
+@keyframes chipIn{0%{opacity:0;transform:translateY(16px) scale(.85)}100%{opacity:1;transform:none}}
+.card-nova .face{height:230px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,rgba(63,216,255,.3),rgba(139,92,255,.12) 55%,rgba(7,10,36,.7))}
+.card-nova img{width:150%;max-width:none;margin-left:-25%;margin-top:4px;filter:drop-shadow(0 0 14px rgba(63,216,255,.45))}
+.card-nova .who{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:700 14px var(--d);letter-spacing:.16em}
+.live{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--t);letter-spacing:0;color:#8ff5cc}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+.bubble{position:absolute;left:24%;bottom:6%;max-width:330px;padding:14px 18px;border-radius:20px 20px 20px 6px;font-size:15px;line-height:1.45;color:#e6ebff}
+.bubble b{color:var(--gold)}
+.ping{position:absolute;right:9%;top:43%;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(63,216,255,.6)}
+.ping.on{animation:ping 1.8s var(--ease-out) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,216,255,.65)}100%{box-shadow:0 0 0 18px rgba(63,216,255,0)}}
+
+/* the one orchestrated moment: pose to pose with anticipation, follow-through, arcs */
+.js .screen{opacity:0;transform:rotateY(-30deg) rotateX(14deg) translate3d(60px,40px,-120px)}
+.js .card-nova,.js .bubble{opacity:0}
+.play .screen{animation:screenIn 1.25s var(--ease-out) .1s forwards}
+@keyframes screenIn{
+  0%{opacity:0;transform:rotateY(-30deg) rotateX(14deg) translate3d(60px,40px,-120px)}
+  22%{opacity:1;transform:rotateY(-33deg) rotateX(16deg) translate3d(70px,48px,-140px)}   /* wind-up */
+  78%{transform:rotateY(-16deg) rotateX(6deg) rotateZ(1deg) translate3d(-4px,-3px,0)}       /* overshoot */
+  100%{opacity:1;transform:rotateY(-18deg) rotateX(7deg) rotateZ(1deg)}}
+.play .card-nova{animation:arcIn .9s var(--spring) .85s forwards}
+@keyframes arcIn{                                                                       /* moves in an arc */
+  0%{opacity:0;transform:translate3d(-60px,80px,60px) rotate(-8deg)}
+  50%{opacity:1;transform:translate3d(-26px,-14px,60px) rotate(-2deg)}
+  100%{opacity:1;transform:translate3d(0,0,60px) rotate(0)}}
+.play .bubble{animation:bubbleIn .55s var(--spring) 1.55s forwards;transform-origin:0 100%}
+@keyframes bubbleIn{0%{opacity:0;transform:scale(.4,.2)}60%{opacity:1;transform:scale(1.06,.96)}100%{opacity:1;transform:none}}
+.play .card-nova .face img{animation:breathe 5s var(--ease-in-out) 2.2s infinite}        /* secondary action */
+@keyframes breathe{50%{transform:translateY(-4px) scale(1.012)}}
+
+/* ---------- sections ---------- */
+section{padding:96px 0;position:relative;z-index:1}
+h2{font:800 clamp(34px,4.2vw,54px)/1.04 var(--d);letter-spacing:-.01em;margin:0 0 14px;max-width:20ch}
+.intro{color:var(--soft);font-size:18.5px;max-width:58ch;margin:0 0 40px}
+
+/* tour: Hick's law (3 tabs) + Miller's law (≤4 hotspots each) */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;margin-bottom:26px}
+.tab{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:var(--soft);font:600 15.5px var(--t);cursor:pointer;transition:color var(--snap),background var(--snap)}
+.tab[aria-selected=true]{color:#fff;background:var(--grad);box-shadow:0 10px 26px -12px rgba(139,92,255,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.tab:not([aria-selected=true]):hover{color:#fff;background:rgba(255,255,255,.07)}
+.view{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.shot{position:relative;border-radius:18px;overflow:hidden;transform-style:preserve-3d;perspective:1200px}
+.shot{transition:transform 1s var(--ease-out),box-shadow 1s}
+.js .tilted .shot{transform:perspective(1400px) rotateX(16deg) scale(.95);box-shadow:0 60px 80px -50px rgba(0,0,0,.9)}
+.shot .layer{position:relative;transition:transform .55s var(--ease-out)}
+.shot img{width:100%;transition:filter .4s}
+.shot.zoom .layer{transform:scale(1.55);transform-origin:var(--zx) var(--zy)}
+.shot.focus img{filter:brightness(.72) saturate(.85)}
+.shot.zoom .spot:not([aria-pressed=true]){opacity:.35}                                    /* staging: dim the rest */
+.spot{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:-22px 0 0 -22px;transition:opacity .3s;border-radius:50%;border:0;cursor:pointer;background:transparent;z-index:2}
+.spot::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(63,216,255,.25),0 0 18px rgba(63,216,255,.9);transition:transform var(--snap) var(--spring)}
+.spot::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(63,216,255,.75);animation:halo 2.4s var(--ease-out) infinite}
+.spot:hover::before{transform:scale(1.35)}
+.spot[aria-pressed=true]::before{transform:scale(1.5);background:#fff}
+@keyframes halo{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.notes{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.note{width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--edge);background:rgba(20,26,74,.55);backdrop-filter:blur(14px);color:var(--soft);font:15.5px/1.5 var(--t);cursor:pointer;transition:background var(--snap),border-color var(--snap),transform .3s var(--spring)}
+.note b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:3px}
+.note:hover{background:rgba(255,255,255,.06)}
+.note[aria-pressed=true]{border-color:rgba(63,216,255,.65);background:rgba(63,216,255,.08);transform:translateX(6px);box-shadow:0 0 30px -12px rgba(63,216,255,.7)}
+.panel-swap{animation:flipIn .5s var(--ease-out)}
+@keyframes flipIn{0%{opacity:0;transform:rotateX(12deg) translateY(18px)}100%{opacity:1;transform:none}}
+
+/* how a trade happens: a real sequence, so numbered */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+.flow li{position:relative;padding:24px 22px 26px}
+.flow h3::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:16px;font:800 18px var(--d);color:#fff;background:var(--grad);box-shadow:0 8px 20px -8px rgba(139,92,255,.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.flow h3{margin:0 0 6px;font:700 20px/1.2 var(--d)}
+.flow p{margin:0;color:var(--soft);font-size:15.5px}
+
+/* control: an interactive Start/Stop with exaggerated feedback */
+.control{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.switchbox{padding:34px;display:flex;flex-direction:column;gap:20px;justify-content:center;align-items:flex-start}
+.ts{--w:240px;position:relative;width:var(--w);height:72px;border-radius:999px;border:0;cursor:pointer;padding:0;
+  background:rgba(255,93,143,.14);box-shadow:inset 0 0 0 1.5px rgba(255,93,143,.55);transition:background .3s,box-shadow .3s}
+.ts .knob{position:absolute;top:8px;left:8px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd0dc 45%,#ff5d8f);
+  box-shadow:0 8px 18px -6px rgba(255,93,143,.9);transition:left .42s var(--spring),background .3s}
+.ts .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:26px;font:700 17px var(--t);color:#ffd0dc;transition:padding .3s}
+.ts.on{background:rgba(61,245,165,.14);box-shadow:inset 0 0 0 1.5px rgba(61,245,165,.6)}
+.ts.on .knob{left:calc(var(--w) - 64px);background:radial-gradient(circle at 35% 30%,#fff,#bfffe6 45%,#3df5a5);box-shadow:0 8px 18px -6px rgba(61,245,165,.9)}
+.ts.on .lab{justify-content:flex-start;padding:0 0 0 26px;color:#c9ffe6}
+.ts.moving .knob{animation:knob .42s var(--ease-out)}                                     /* stretch while moving */
+@keyframes knob{40%{width:80px;border-radius:40px}100%{width:56px}}
+.ts.burst::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid currentColor;animation:burst .5s var(--ease-out) forwards}
+.ts.on.burst{color:var(--up)}.ts.burst{color:var(--down)}
+@keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.switchbox .state{font-size:16px;color:var(--soft);min-height:52px;margin:0}
+.switchbox .state b{color:var(--ink)}
+.modes{display:grid;gap:16px}
+.mode{padding:24px 26px}
+.mode h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 20px var(--d)}
+.mode h3 span{padding:3px 11px;border-radius:999px;font:700 12px var(--t);letter-spacing:.06em}
+.mode ul{margin:0;padding-left:20px;color:var(--soft);font-size:15.5px;display:grid;gap:4px}
+
+/* pricing: Hick's law (2 plans) */
+.billing{display:flex;align-items:center;gap:14px;margin:0 0 30px;font-weight:600;color:var(--soft)}
+.bill{position:relative;width:64px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--edge);cursor:pointer;padding:0}
+.bill i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .38s var(--spring)}
+.bill[aria-checked=true]{background:var(--grad)}
+.bill[aria-checked=true] i{left:32px}
+.bill.moving i{animation:knob2 .38s var(--ease-out)}
+@keyframes knob2{40%{width:38px;border-radius:19px}100%{width:28px}}
+.billing .save{color:var(--up)}
+.billing label{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:920px}
+.plan{padding:32px;display:flex;flex-direction:column;gap:14px}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.plan.pro{animation:rim 6s linear infinite;background:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),rgba(140,200,255,.10),transparent 45%) padding-box,linear-gradient(160deg,rgba(54,40,140,.88),rgba(18,22,70,.8)) padding-box,conic-gradient(from var(--ang),#3fd8ff,#8b5cff,#ff5cd1,#3fd8ff) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 40px 90px -40px rgba(0,0,0,.95),0 0 80px -24px rgba(139,92,255,.85)}
+.plan h3{margin:0;font:700 24px var(--d);display:flex;justify-content:space-between;align-items:center}
+.plan h3 small{font:700 12.5px var(--t);padding:4px 12px;border-radius:999px;color:#fff;background:var(--grad)}
+.price{display:flex;align-items:baseline;gap:8px;font:800 54px/1 var(--d)}
+.price small{font:500 16px var(--t);color:var(--soft)}
+.price .num{display:inline-block}
+.price .num.flip{animation:flipNum .45s var(--spring)}
+@keyframes flipNum{0%{transform:translateY(-14px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.plan .sub{margin:-6px 0 0;color:var(--faint);font-size:14.5px;min-height:22px}
+.plan ul{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:6px;font-size:15.5px}
+.plan .btn{margin-top:auto;width:100%}
+
+/* FAQ: ordered by how often people ask (frequency of use) */
+.faq{max-width:860px;display:grid;gap:12px}
+details{border-radius:18px}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding:12px 24px;cursor:pointer;font:600 17.5px var(--t)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(63,216,255,.1);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(63,216,255,.35);font-style:normal;font-size:22px;transition:transform .35s var(--spring)}
+details[open] summary i{transform:rotate(135deg)}
+details .a{padding:0 24px 22px;color:var(--soft);font-size:16px;max-width:70ch}
+details[open] .a{animation:open .35s var(--ease-out)}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* talk section */
+.talk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.chatwin{padding:20px 20px 18px;display:flex;flex-direction:column}
+.chatwin .bar{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(170,186,255,.13);width:100%}
+.chatwin .who{display:flex;align-items:center;gap:10px;font:700 15px var(--d);color:#fff}
+.chatwin .who img{width:38px;height:38px;border-radius:12px;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 1px rgba(63,216,255,.5)}
+.chatwin .who small{display:block;white-space:nowrap;font:500 12.5px var(--t);color:#3df5a5}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.lang{min-height:36px;padding:0 13px;border-radius:999px;border:0;background:rgba(255,255,255,.06);color:var(--soft);font:600 13.5px var(--t);cursor:pointer;transition:color var(--snap),background var(--snap),transform .3s var(--spring)}
+.lang:hover{color:#fff;background:rgba(255,255,255,.11)}
+.lang:active{transform:scale(.94)}
+.lang[aria-pressed=true]{color:#fff;background:var(--grad);box-shadow:0 8px 20px -10px rgba(139,92,255,.9)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:200px;padding:10px 2px 18px}
+.msg{margin:0;max-width:84%;padding:12px 15px;border-radius:18px;font-size:15.5px;line-height:1.5}
+.msg.you{align-self:flex-end;background:rgba(63,216,255,.14);box-shadow:inset 0 0 0 1px rgba(63,216,255,.35);border-bottom-right-radius:6px;color:#eaf6ff}
+.msg.her{align-self:flex-start;background:rgba(139,92,255,.16);box-shadow:inset 0 0 0 1px rgba(139,92,255,.4);border-bottom-left-radius:6px;color:#f2eeff}
+.msg[dir=rtl].you{align-self:flex-start;border-bottom-right-radius:18px;border-bottom-left-radius:6px}
+.msg[dir=rtl].her{align-self:flex-end;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.msgs.swap .msg{animation:pop .45s var(--spring) both}.msgs.swap .msg.her{animation-delay:.18s}.msgs.swap #mHer2{animation-delay:.36s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.mic{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(10,14,40,.6);box-shadow:inset 0 0 0 1px rgba(170,186,255,.16)}
+.mic .dot{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--grad);box-shadow:0 0 0 0 rgba(63,216,255,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(63,216,255,.55)}70%,100%{box-shadow:0 0 0 14px rgba(63,216,255,0)}}
+.mic p{margin:0;color:var(--soft);font-size:14px;line-height:1.45}.mic b{color:#fff}
+.side{display:grid;gap:22px}
+.card{padding:24px}
+.card h3{margin:0 0 6px;font:700 20px/1.2 var(--d)}
+.card>p{margin:0 0 14px;color:var(--soft);font-size:15.5px}
+.cloud{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.cloud li{padding:5px 11px;border-radius:999px;font-size:13px;color:var(--soft);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(170,186,255,.14)}
+.gloss{margin:0;display:grid;gap:0}
+.gloss div{padding:11px 0;border-top:1px solid rgba(170,186,255,.13)}
+.gloss dt{font:700 15px var(--d);color:var(--cyan)}
+.gloss dd{margin:3px 0 0;color:var(--soft);font-size:14.5px;line-height:1.5}
+.keyhint{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:rgba(63,216,255,.12);box-shadow:inset 0 0 0 1px rgba(63,216,255,.4);color:var(--cyan);font:700 13px var(--d);vertical-align:-5px;margin:0 2px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.feats li{padding:18px 18px 20px;border-radius:18px}
+.feats h3{margin:0 0 4px;font:700 16.5px/1.25 var(--d);color:#fff}
+.feats p{margin:0;color:var(--soft);font-size:14px;line-height:1.5}
+@media (max-width:980px){.talk{grid-template-columns:1fr}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.feats{grid-template-columns:1fr}.msg{max-width:92%}.chatwin{padding:16px}.card{padding:20px}}
+
+.totop{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;color:#fff;
+  background:rgba(16,20,56,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 14px 34px -12px rgba(0,0,0,.8),inset 0 0 0 1px rgba(170,186,255,.22);
+  opacity:0;transform:translateY(16px) scale(.85);pointer-events:none;transition:opacity .3s var(--ease-out),transform .45s var(--spring),box-shadow .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{box-shadow:0 14px 34px -10px rgba(63,216,255,.55),inset 0 0 0 1px rgba(63,216,255,.55)}
+.totop:hover .ar{transform:translateY(-3px)}
+.totop:active{transform:scale(.9)}
+.totop:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.totop .ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.totop .ring circle{fill:none;stroke-width:3}
+.totop .ar{position:relative;transition:transform .3s var(--spring)}
+@media (max-width:980px){.totop{right:16px;width:50px;height:50px}.totop.lift{bottom:calc(96px + env(safe-area-inset-bottom))}}
+
+.final{padding:56px 44px;display:grid;grid-template-columns:1fr auto auto;gap:34px;align-items:center}
+.qr{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:20px;background:rgba(10,14,40,.55);box-shadow:inset 0 0 0 1px rgba(170,186,255,.18)}
+.qr .code{width:104px;height:104px;border-radius:14px;padding:6px;background:#fff;box-shadow:0 0 0 1px rgba(63,216,255,.5),0 10px 34px -8px rgba(63,216,255,.55);transition:transform .35s var(--spring)}
+.qr:hover .code{transform:scale(1.04) rotate(-1.5deg)}
+.qr .code img{width:100%;height:100%;display:block}
+.qr b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.qr span{display:block;color:var(--soft);font-size:13.5px;max-width:15ch;line-height:1.45}
+.qr a{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;color:var(--cyan);font-size:13.5px;font-weight:600;text-decoration:none;border-radius:8px}
+.qr a:hover{text-decoration:underline}
+.final h2{margin:0}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--faint);font-size:14px}
+.frow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(170,186,255,.12);margin-bottom:16px}
+.frow nav{display:flex;flex-wrap:wrap;gap:4px}
+.frow nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;border-radius:10px}
+.frow nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.legal{max-width:75ch;line-height:1.65;font-size:13.5px}
+
+/* sticky mobile action (Fitts: big target at the thumb) */
+.dock{display:none}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:44px;min-height:0;gap:16px}
+  .stage{aspect-ratio:auto;height:min(84vw,480px);margin:10px -6px 30px}
+  .screen{inset:4% -8% auto 6%}
+  .card-nova{width:150px;left:2%;bottom:-6%}.card-nova .face{height:160px}
+  .bubble{display:none}
+  .chip.wait{left:22%;top:-6%}.chip.oflow{display:none}.chip.price{right:2%;font-size:16px}
+  .view,.control{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans{grid-template-columns:1fr}
+  .final{grid-template-columns:1fr}
+  .qr{display:none}
+  .links{display:none}
+  .links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:10px;border-radius:22px;background:rgba(11,15,48,.97);border:1px solid var(--edge)}
+  .links.open a{min-height:52px;font-size:17px}
+  .menu{display:grid;place-items:center}
+  .nav .btn{display:none}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;gap:10px;padding:8px;border-radius:999px;
+    transform:translateY(140%);transition:transform .45s var(--spring)}
+  .dock.show{transform:none}
+  .dock .btn{flex:1;--h:52px}
+  .dock span{display:flex;align-items:center;padding-left:14px;font-size:14px;color:var(--soft);white-space:nowrap}
+  footer{padding-bottom:110px}
+}
+@media (max-width:560px){
+  section{padding:72px 0}
+  .chip.wait{display:none}
+  .hero{padding-bottom:110px}
+  .flow{grid-template-columns:1fr}
+  .tabs{display:flex;width:100%}.tab{flex:1;padding:0 8px;font-size:14.5px}
+  .final{padding:36px 22px}
+  .ts{--w:100%}
+  .ts.on .knob{left:calc(100% - 64px)}
+  .stage{height:auto;aspect-ratio:auto;margin:6px -20px 0;padding-bottom:96px}
+  .screen{position:relative;inset:auto;width:118%;margin-left:4%}
+  .card-nova{width:142px;left:16px;bottom:0;padding:8px 8px 10px}.card-nova .face{height:124px}
+  .hero{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .screen,.js .card-nova,.js .bubble{opacity:1!important}
+  .js .screen{transform:rotateY(-18deg) rotateX(7deg) rotateZ(1deg)!important}
+}
+
+/* guide */
+.ghero{padding:64px 0 28px}
+.crumb{margin:0 0 14px;color:var(--faint);font-size:14.5px}.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:#fff;text-decoration:underline}
+.ghero h1{font-size:clamp(40px,5vw,66px);margin-bottom:16px}
+.lead{color:var(--soft);font-size:19px;max-width:60ch;margin:0 0 30px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.qk{display:block;padding:18px 20px;border-radius:18px;text-decoration:none;transition:transform .35s var(--spring)}
+.qk:hover{transform:translateY(-3px)}
+.qk b{display:block;font:700 18px var(--d);color:#fff}.qk span{color:var(--soft);font-size:14.5px}
+.gwrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start;padding-bottom:40px}
+.toc{position:sticky;top:96px;padding-top:40px}
+.toc p{margin:0 0 10px;font:700 14px var(--d);color:var(--faint)}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid rgba(170,186,255,.16)}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--soft);text-decoration:none;font-size:15px;transition:color var(--snap),border-color var(--snap)}
+.toc a:hover{color:#fff}
+.toc a.on{color:#fff;border-left-color:var(--cyan);text-shadow:0 0 14px rgba(63,216,255,.5)}
+.doc{min-width:0;max-width:820px}
+.gs{padding:40px 0 18px;scroll-margin-top:90px}
+.gs h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:18px}
+.gs>p{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.gs b{color:#fff}
+code{font:500 .9em ui-monospace,Consolas,monospace;padding:2px 7px;border-radius:7px;background:rgba(63,216,255,.1);color:#bdefff;box-shadow:inset 0 0 0 1px rgba(63,216,255,.25);word-break:break-all}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.need li{padding:16px 18px;border-radius:16px}.need b{display:block;font:700 17px var(--d)}.need span{color:var(--soft);font-size:15px}
+.steps{list-style:none;margin:0 0 18px;padding:0;counter-reset:g}
+.steps>li{position:relative;padding:0 0 22px 58px}
+.steps>li::before{counter-increment:g;content:counter(g);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 17px var(--d);color:#fff;background:var(--grad);box-shadow:0 8px 20px -8px rgba(139,92,255,.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:linear-gradient(rgba(139,92,255,.5),rgba(139,92,255,.05))}
+.steps h3{margin:0 0 4px;font:700 19px/1.3 var(--d)}
+.steps p{margin:0;color:var(--soft)}
+.tick{margin:8px 0 0;padding:0;list-style:none;color:var(--soft)}
+.tick li{position:relative;padding:3px 0 3px 26px}
+.tick li::before{content:"";position:absolute;left:4px;top:11px;width:10px;height:6px;border-left:2px solid var(--up);border-bottom:2px solid var(--up);transform:rotate(-45deg)}
+.note,.warn{padding:14px 18px;border-radius:14px;font-size:15.5px;color:var(--soft);max-width:70ch}
+.note{background:rgba(63,216,255,.07);box-shadow:inset 3px 0 0 var(--cyan)}
+.warn{background:rgba(255,111,147,.08);box-shadow:inset 3px 0 0 var(--down)}
+.callout{padding:22px 24px;margin:0 0 18px}
+.callout h3{margin:0 0 6px;font:700 20px var(--d)}.callout p{margin:0 0 8px;color:var(--soft)}
+.callout ol{margin:0;padding-left:22px;color:var(--soft)}.callout li{padding:3px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.cards .card{padding:20px 22px}
+.cards h3{margin:0 0 6px;font:700 18px var(--d)}.cards p{margin:0;color:var(--soft);font-size:15.5px}
+.tablewrap{padding:6px 8px;margin:0 0 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+caption{text-align:left;padding:14px 14px 6px;font:700 18px var(--d);color:#fff}
+th,td{padding:12px 14px;text-align:left;border-top:1px solid rgba(170,186,255,.13)}
+thead th{color:var(--faint);font-weight:600;font-size:14px;border-top:0}
+tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
+.faq{display:grid;gap:10px}
+.a ul{margin:8px 0 0;padding-left:20px}
+.help{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 28px;margin-top:22px}
+.help h3{margin:0 0 4px;font:700 22px var(--d)}.help p{margin:0;color:var(--soft)}
+@media (max-width:980px){.gwrap{grid-template-columns:1fr;gap:0}.toc{display:none}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.need,.cards{grid-template-columns:1fr}.help{flex-direction:column;align-items:flex-start}.ghero{padding-top:44px}.steps>li{padding-left:52px}}
+@media print{.sky,.orb,header,.toc,.quick,.totop,footer nav{display:none!important}body{background:#fff;color:#000}.glass{background:none!important;box-shadow:none!important;border:1px solid #ccc}.gs h2,.steps h3,b{color:#000!important}.steps p,.gs>p,td,.cards p{color:#222!important}details .a{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div><i class="orb a" aria-hidden="true"></i><i class="orb b" aria-hidden="true"></i><i class="orb c" aria-hidden="true"></i>
+<div class="wrap">
+<header>
+  <nav class="nav glass" aria-label="Main">
+    <a class="brand" href="./" aria-label="Nova Gold Desk home"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg></i>NOVA <span>GOLD DESK</span></a>
+    <div class="links" id="links">
+      <a href="#install">Install</a><a href="#daily">Daily use</a><a href="#running">Keep running</a><a href="#fix">Fix a problem</a><a href="./">Back to Nova</a>
+    </div>
+    <a class="btn" href="./#pricing">Get Nova</a>
+    <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main">
+<section class="ghero" id="top">
+  <p class="crumb"><a href="./">Nova Gold Desk</a> <span aria-hidden="true">/</span> User guide</p>
+  <h1>Nova user guide</h1>
+  <p class="lead">How to install Nova, connect her to MetaTrader 5, use her every day and keep her running. About 15 minutes from download to her first analysis.</p>
+  <div class="quick">
+    <a class="qk glass" href="#install"><b>Install</b><span>From download to first start</span></a>
+    <a class="qk glass" href="#daily"><b>Daily use</b><span>Buttons, chat, voice and journal</span></a>
+    <a class="qk glass" href="#running"><b>Keep her running</b><span>Settings so she never stops</span></a>
+    <a class="qk glass" href="#fix"><b>Fix a problem</b><span>The common issues, solved</span></a>
+  </div>
+</section>
+
+<div class="gwrap">
+<nav class="toc" aria-label="On this page">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#need">What you need</a></li>
+    <li><a href="#install">Install Nova</a></li>
+    <li><a href="#mt5">Set up MetaTrader 5</a></li>
+    <li><a href="#first">First start</a></li>
+    <li><a href="#daily">Daily use</a></li>
+    <li><a href="#talk">Chat, voice and languages</a></li>
+    <li><a href="#running">Keep her running</a></li>
+    <li><a href="#update">Update Nova</a></li>
+    <li><a href="#fix">Fix a problem</a></li>
+    <li><a href="#remove">Uninstall</a></li>
+  </ol>
+</nav>
+
+<article class="doc">
+
+<section id="need" class="gs">
+  <h2>What you need</h2>
+  <ul class="need">
+    <li class="glass"><b>Windows 10 or 11</b><span>64-bit. Nova does not run on a Mac.</span></li>
+    <li class="glass"><b>MetaTrader 5</b><span>From your broker, logged in. Start with a demo account.</span></li>
+    <li class="glass"><b>Internet</b><span>For the install, MT5 prices, news checks and her spoken voice.</span></li>
+    <li class="glass"><b>About 3 GB free</b><span>Most of it is her optional chat brain (about 2 GB).</span></li>
+  </ul>
+</section>
+
+<section id="install" class="gs">
+  <h2>Install Nova</h2>
+  <ol class="steps">
+    <li><h3>Download the installer</h3><p>Open your Gumroad library (the link is in your receipt email) and download <code>Nova-Setup</code>.</p></li>
+    <li><h3>Unzip it first</h3><p>Right-click the downloaded file and choose <b>Extract All</b>. Running it from inside the zip will fail.</p></li>
+    <li><h3>Double-click "Install Nova"</h3><p>If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. No admin password is needed.</p></li>
+    <li><h3>Answer the questions</h3><p>Press Enter to accept each one. The installer:</p>
+      <ul class="tick"><li>installs Python 3.12 if your PC does not have it</li><li>copies Nova to your user folder</li><li>installs her packages (a few minutes)</li><li>offers her chat brain, Ollama (about 2 GB). Say yes if you want to chat with her.</li><li>adds Nova to your Desktop and Start menu</li><li>checks that MetaTrader 5 is installed</li></ul></li>
+    <li><h3>Finish</h3><p>When it says <b>Nova is installed!</b>, set up MetaTrader 5 (next section) before you start her.</p></li>
+  </ol>
+  <p class="note"><b>Tip:</b> Nova is installed in <code>%LOCALAPPDATA%\Nova</code>. You can delete the downloaded installer folder afterwards.</p>
+</section>
+
+<section id="mt5" class="gs">
+  <h2>Set up MetaTrader 5</h2>
+  <ol class="steps">
+    <li><h3>Log in to your account</h3><p>File &gt; Login to Trade Account. Use a <b>demo</b> account first: Nova trades whichever account MT5 is logged into.</p></li>
+    <li><h3>Allow algorithmic trading</h3><p>Tools &gt; Options &gt; Expert Advisors, tick <b>Allow algorithmic trading</b>, then click OK.</p></li>
+    <li><h3>Turn on Algo Trading</h3><p>Click the <b>Algo Trading</b> button in the toolbar so its icon turns green. If it is red, Nova can read prices but cannot place trades.</p></li>
+    <li><h3>Show gold</h3><p>Make sure gold (XAUUSD) is in Market Watch. If not, right-click Market Watch, choose Symbols and add it.</p></li>
+  </ol>
+</section>
+
+<section id="first" class="gs">
+  <h2>First start</h2>
+  <p>Double-click <b>Nova</b> on your Desktop. She opens MetaTrader 5 if it is closed, then opens her dashboard in its own window. The first start can take a minute while she loads.</p>
+  <div class="callout glass hud">
+    <h3>Check before she trades</h3>
+    <p>Nova may place a trade as soon as a setup passes every check. To look around first:</p>
+    <ol><li>Press <b>Stop trading</b> at the top of the dashboard.</li><li>Click the trading status chip and tick <b>Start stopped every time I open Nova</b>.</li><li>Press <b>Start trading</b> when you are ready.</li></ol>
+  </div>
+  <p>Open <b>Settings</b> (the gear icon) to see the first-run checklist, set your time zone and choose her language.</p>
+</section>
+
+<section id="daily" class="gs">
+  <h2>Daily use</h2>
+  <div class="cards">
+    <div class="glass card"><h3>Start / Stop trading</h3><p>The button at the top of the dashboard. <b>Stop</b> means no new trades on any account. Trades that are already open keep their stop and target at your broker.</p></div>
+    <div class="glass card"><h3>Demo or real</h3><p>Her dashboard always shows which one you are on. Real accounts use stricter limits, shown below.</p></div>
+    <div class="glass card"><h3>Account template</h3><p>In the trading status panel. Shows what her smallest trade risks on your balance. The lot size adapts to your balance and stops are never made smaller.</p></div>
+    <div class="glass card"><h3>Journal</h3><p>Every trade she placed in MT5, open, waiting or closed, with the real profit or loss. Strategies move to real accounts only after they prove themselves here on demo.</p></div>
+    <div class="glass card"><h3>Backtest</h3><p>Double-click <b>Run Nova backtest</b> in Nova's folder. The report opens in your browser and stays at <code>127.0.0.1:8765/backtest</code>.</p></div>
+    <div class="glass card"><h3>Phone access</h3><p>Start menu &gt; Nova &gt; <b>Nova phone access</b> shows an address and PIN. Open it on a phone on the same Wi-Fi to watch her dashboard.</p></div>
+  </div>
+  <div class="tablewrap glass">
+    <table>
+      <caption>Her limits</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Demo account</th><th scope="col">Real account</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Risk per trade</th><td>1% of balance</td><td>0.25% of balance</td></tr>
+        <tr><th scope="row">Open trades at once</th><td>Up to 2</td><td>1</td></tr>
+        <tr><th scope="row">Stops for the day after</th><td>a 3% loss</td><td>a 2% loss</td></tr>
+        <tr><th scope="row">Strategies</th><td>All, to test them</td><td>Only proven ones</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="warn"><b>Her strategies are not proven.</b> Long losing streaks are normal in her backtests. On a real account you can lose money.</p>
+</section>
+
+<section id="talk" class="gs">
+  <h2>Chat, voice and languages</h2>
+  <div class="cards">
+    <div class="glass card"><h3>Chat</h3><p>Open the chat box and ask anything: why she is waiting, what a term means, or any general question. Chat needs Ollama, which the installer offers.</p></div>
+    <div class="glass card"><h3>Voice</h3><p>Choose the mic mode in Settings: <b>press the mic button</b> (default), or <b>always listening</b> for her name, "Nova". Her speech recognition runs on your PC; the first use downloads its model once.</p></div>
+    <div class="glass card"><h3>32 languages</h3><p>Pick a language in Settings and she replies and speaks in it. Her spoken voice needs internet. You can change its speed and volume, or turn spoken replies off.</p></div>
+    <div class="glass card"><h3>Help and glossary</h3><p>Press the <span class="keyhint">?</span> icon on her dashboard for plain explanations of terms like R, profit factor, drawdown, ATR and RSI.</p></div>
+  </div>
+</section>
+
+<section id="running" class="gs">
+  <h2>Keep her running</h2>
+  <p>Nova only watches gold while your PC, MetaTrader 5 and Nova are all open. Set these once:</p>
+  <ol class="steps">
+    <li><h3>Stop your PC from sleeping</h3><p>Settings &gt; System &gt; Power (or Power &amp; battery) &gt; Screen and sleep. Set <b>When plugged in, put my device to sleep after</b> to <b>Never</b>. The screen may still turn off; that is fine.</p></li>
+    <li><h3>Laptop: keep it awake with the lid closed</h3><p>Control Panel &gt; Power Options &gt; Choose what closing the lid does. Set <b>When I close the lid</b> to <b>Do nothing</b> for Plugged in. Keep it on the charger.</p></li>
+    <li><h3>Keep MetaTrader 5 open</h3><p>Logged in, with <b>Algo Trading</b> green. If MT5 is closed or logged out, she cannot read prices or trade.</p></li>
+    <li><h3>Keep Nova open</h3><p>Minimise her window instead of closing it. Closing Nova stops her watching; open trades still keep their stop and target at your broker.</p></li>
+    <li><h3>After a restart, open her again</h3><p>Windows updates can restart your PC overnight. Nova does not start by herself, so double-click <b>Nova</b> after any restart.</p></li>
+  </ol>
+  <p class="note"><b>Tip:</b> A stable internet connection matters. If your Wi-Fi drops, MT5 reconnects on its own and Nova continues once prices return.</p>
+</section>
+
+<section id="update" class="gs">
+  <h2>Update Nova</h2>
+  <ol class="steps">
+    <li><h3>Download the new installer</h3><p>From your Gumroad library, then unzip it.</p></li>
+    <li><h3>Close Nova</h3><p>Close her window first. MetaTrader 5 can stay open.</p></li>
+    <li><h3>Run "Install Nova" again</h3><p>Your journal and settings are kept.</p></li>
+    <li><h3>Open Nova</h3><p>Always restart her after an update. If a button says <b>Restart Nova</b>, the old version is still running.</p></li>
+  </ol>
+</section>
+
+<section id="fix" class="gs">
+  <h2>Fix a problem</h2>
+  <div class="faq">
+    <details class="glass"><summary>A button says "Restart Nova", or I see "Unexpected token"<i aria-hidden="true">+</i></summary><div class="a">Nova was updated but the old version is still running. Close her window completely and open Nova again from the Desktop.</div></details>
+    <details class="glass"><summary>She says MetaTrader 5 is not connected<i aria-hidden="true">+</i></summary><div class="a">Open MetaTrader 5, log in to your account and check that <b>Algo Trading</b> is green. Then close Nova and open her again.</div></details>
+    <details class="glass"><summary>She hasn't placed any trades<i aria-hidden="true">+</i></summary><div class="a">This is often normal. She waits until every check passes, which can take hours or days. Also check that:<ul><li>trading is started (the button at the top says <b>Stop trading</b>)</li><li>Algo Trading is green in MT5</li><li>she has not hit her daily loss limit</li><li>no big news event is close (she stays out around news)</li><li>the spread is normal (it widens at night and around news)</li></ul></div></details>
+    <details class="glass"><summary>The chat does not answer<i aria-hidden="true">+</i></summary><div class="a">Her chat brain, Ollama, is missing or not running. Install it from <b>ollama.com</b>, open Command Prompt and type <code>ollama pull llama3.2</code>, then restart Nova. Everything else works without it.</div></details>
+    <details class="glass"><summary>She doesn't hear me<i aria-hidden="true">+</i></summary><div class="a">Check Windows Settings &gt; Privacy &amp; security &gt; Microphone, and allow apps to use it. In her Settings, check the mic mode: with <b>press the mic</b>, she only listens after you click the mic button. The first voice use downloads her speech model, so give it a minute.</div></details>
+    <details class="glass"><summary>I can't hear her<i aria-hidden="true">+</i></summary><div class="a">Her spoken voice needs internet. In Settings &gt; Voice, check that <b>Enable spoken replies</b> is ticked and the volume is up.</div></details>
+    <details class="glass"><summary>My phone can't open her dashboard<i aria-hidden="true">+</i></summary><div class="a">The phone must be on the same Wi-Fi as the PC, and Nova must be open. Run <b>Nova phone access</b> again for the current address and PIN. If Windows asks about the firewall, allow access on private networks.</div></details>
+    <details class="glass"><summary>The installer could not install Python<i aria-hidden="true">+</i></summary><div class="a">Install Python 3.12 from <b>python.org/downloads</b>, tick <b>Add python.exe to PATH</b> on the first screen, then run <b>Install Nova</b> again.</div></details>
+    <details class="glass"><summary>"Windows protected your PC"<i aria-hidden="true">+</i></summary><div class="a">Windows shows this for new apps it does not know yet. Click <b>More info</b>, then <b>Run anyway</b>.</div></details>
+  </div>
+</section>
+
+<section id="remove" class="gs">
+  <h2>Uninstall</h2>
+  <p>Start menu &gt; Nova &gt; <b>Uninstall Nova</b>, then type <b>YES</b>. This removes Nova, her journal and her settings. MetaTrader 5, Python and Ollama stay installed; remove them from Windows Settings &gt; Apps if you no longer need them.</p>
+  <div class="help glass hud">
+    <div><h3>Still stuck?</h3><p>Email <a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a> or reply to your Gumroad receipt. A screenshot of the problem helps us answer faster.</p></div>
+    <a class="btn" href="mailto:sparkgrid.dev@gmail.com?subject=Nova%20help">Email support</a>
+  </div>
+</section>
+
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="frow">
+    <span>© 2026 sparkgrid-dev</span>
+    <nav aria-label="Footer"><a href="./">Nova home</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a><a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a><a href="https://sparkgriddev.gumroad.com">Gumroad store</a></nav>
+  </div>
+  <p class="legal">Trading involves risk, and you can lose money. Nova is an analysis and trading tool, not financial advice. Her signals are not guaranteed, and past, simulated or backtested results do not predict future results. Nova trades the MetaTrader 5 account you log into; on a real account that means real money. MetaTrader 5 is a trademark of MetaQuotes; Nova is not affiliated with MetaQuotes. Screens shown are from Nova running on a demo account.</p>
+</footer>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bb8ff"/><stop offset=".5" stop-color="#8b5cff"/><stop offset="1" stop-color="#d35cff"/></linearGradient></defs><circle cx="28" cy="28" r="25" stroke="rgba(170,186,255,.15)"/><circle id="tring" cx="28" cy="28" r="25" stroke="url(#tg)" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="157.1"/></svg><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<script>
+(function(){
+  var menu=document.getElementById('menu'),links=document.getElementById('links');
+  function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+  menu.addEventListener('click',function(e){e.stopPropagation();var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')closeMenu();});
+  document.addEventListener('click',function(e){if(!links.contains(e.target))closeMenu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+  var tl=[].slice.call(document.querySelectorAll('.toc a')),secs=tl.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);tl.forEach(function(a,j){a.classList.toggle('on',j===i);if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}});},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(function(x){x&&io.observe(x);});}
+  var b=document.getElementById('totop'),r=document.getElementById('tring'),t=0;
+  function up(){t=0;var h=document.documentElement.scrollHeight-innerHeight,y=scrollY,p=h>0?Math.min(1,y/h):0;r.style.strokeDashoffset=(157.1*(1-p)).toFixed(1);b.classList.toggle('show',y>innerHeight*.8);}
+  addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(up);},{passive:true});addEventListener('resize',up);up();
+  b.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'});});
+})();
+</script>
+</body>
+</html>
