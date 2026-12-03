@@ -518,6 +518,18 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
 <section id="first" class="gs">
   <h2>First start</h2>
   <p>Double-click <b>Nova</b> on your Desktop. She opens MetaTrader 5 if it is closed, then opens her dashboard in its own window. The first start can take a minute while she loads.</p>
+  <p>Nova then asks for your <b>licence key</b>. Copy it from your Gumroad receipt email, or from your Gumroad library, paste it and press <b>Activate</b>. You only do this once.</p>
+  <div class="tablewrap glass">
+    <table>
+      <caption>Your plan</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Standard</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Analysis, setups and news shield</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Chat, voice, journal and backtest</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Auto-trading on demo and real accounts</th><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="callout glass hud">
     <h3>Check before she trades</h3>
     <p>Nova may place a trade as soon as a setup passes every check. To look around first:</p>
@@ -529,7 +541,7 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
 <section id="daily" class="gs">
   <h2>Daily use</h2>
   <div class="cards">
-    <div class="glass card"><h3>Start / Stop trading</h3><p>The button at the top of the dashboard. <b>Stop</b> means no new trades on any account. Trades that are already open keep their stop and target at your broker.</p></div>
+    <div class="glass card"><h3>Start / Stop trading</h3><p>Pro plan. The button at the top of the dashboard. <b>Stop</b> means no new trades on any account. Trades that are already open keep their stop and target at your broker.</p></div>
     <div class="glass card"><h3>Demo or real</h3><p>Her dashboard always shows which one you are on. Real accounts use stricter limits, shown below.</p></div>
     <div class="glass card"><h3>Account template</h3><p>In the trading status panel. Shows what her smallest trade risks on your balance. The lot size adapts to your balance and stops are never made smaller.</p></div>
     <div class="glass card"><h3>Journal</h3><p>Every trade she placed in MT5, open, waiting or closed, with the real profit or loss. Strategies move to real accounts only after they prove themselves here on demo.</p></div>
@@ -587,6 +599,8 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
 <section id="fix" class="gs">
   <h2>Fix a problem</h2>
   <div class="faq">
+    <details class="glass"><summary>Nova says my licence key was not found<i aria-hidden="true">+</i></summary><div class="a">Copy the key again from your Gumroad receipt or library, including all four groups, and paste it without extra spaces. If your membership ended or a payment failed, renew it or update your card on Gumroad, then press <b>Check licence again</b>.</div></details>
+    <details class="glass"><summary>I upgraded to Pro but she still says Standard<i aria-hidden="true">+</i></summary><div class="a">Click <b>Auto-trading: Pro</b> at the top of the dashboard, then <b>I upgraded: check again</b>. Nova also re-checks your licence by herself about twice a day.</div></details>
     <details class="glass"><summary>A button says "Restart Nova", or I see "Unexpected token"<i aria-hidden="true">+</i></summary><div class="a">Nova was updated but the old version is still running. Close her window completely and open Nova again from the Desktop.</div></details>
     <details class="glass"><summary>She says MetaTrader 5 is not connected<i aria-hidden="true">+</i></summary><div class="a">Open MetaTrader 5, log in to your account and check that <b>Algo Trading</b> is green. Then close Nova and open her again.</div></details>
     <details class="glass"><summary>She hasn't placed any trades<i aria-hidden="true">+</i></summary><div class="a">This is often normal. She waits until every check passes, which can take hours or days. Also check that:<ul><li>trading is started (the button at the top says <b>Stop trading</b>)</li><li>Algo Trading is green in MT5</li><li>she has not hit her daily loss limit</li><li>no big news event is close (she stays out around news)</li><li>the spread is normal (it widens at night and around news)</li></ul></div></details>
