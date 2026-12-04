@@ -417,7 +417,14 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--faint
 #beamGlow{fill:none;stroke:var(--pc,#3fd8ff);stroke-width:8;opacity:.18;filter:blur(4px)}
 #beamEnd{fill:var(--pc,#3fd8ff);filter:drop-shadow(0 0 8px var(--pc,#3fd8ff))}
 @keyframes beamFlow{to{stroke-dashoffset:-32}}
-.beam{opacity:0;transition:opacity .4s}.beam.on{opacity:1}
+.beam{display:none}
+.card-nova .live{transition:color .3s}
+.card-nova.pointing .live{color:var(--pc,#8ff5cc)}
+.live .eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px;margin-right:2px}
+.live .eq i{width:3px;height:40%;border-radius:2px;background:var(--pc,#3df5a5);box-shadow:none;animation:eq .8s var(--ease-in-out) infinite}
+.live .eq i:nth-child(2){animation-delay:.15s}.live .eq i:nth-child(3){animation-delay:.3s}.live .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:100%}}
+@media (prefers-reduced-motion:reduce){.live .eq i{animation:none;height:70%}}
 .card-nova{transition:box-shadow .5s,translate .35s var(--ease-out)}
 .card-nova.pointing{box-shadow:0 0 0 1.5px var(--pc,#3fd8ff),0 0 40px -8px var(--pc,#3fd8ff),0 30px 60px -20px rgba(0,0,0,.9)}
 .floor{transition:translate .5s var(--ease-out)}
@@ -745,6 +752,21 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--faint
       addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; depth(Math.max(-1, Math.min(1, e.gamma / 30)) * .5, Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * .5); });
     }
     setInterval(function(){ if (!document.hidden) queue(); }, 400);
+  })();
+
+
+  /* Nova's card shows which panel she is explaining (instead of a connecting line) */
+  (function(){
+    var pop = document.getElementById('pop'), cap = document.getElementById('popCap'), card = document.getElementById('cardNova');
+    var live = card && card.querySelector('.live'); if (!pop || !live) return;
+    var NAMES = {'THE CALL':'The call','YOUR MT5':'Your MT5','RESULTS':'Results','ORDER FLOW':'Order flow','LEVEL MAP':'Level map'};
+    function upd(){
+      var b = cap.querySelector('b'); if (!b) return;
+      var col = (getComputedStyle(pop).getPropertyValue('--pc') || '#3fd8ff').trim();
+      card.style.setProperty('--pc', col); card.classList.add('pointing');
+      live.innerHTML = '<span class="eq"><i></i><i></i><i></i><i></i></span>' + (NAMES[b.textContent] || b.textContent);
+    }
+    new MutationObserver(function(){ setTimeout(upd, 30); }).observe(cap, {childList: true});
   })();
 
   /* buttons: squash on press, stretch on release; Doherty: instant busy state on checkout links */
