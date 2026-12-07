@@ -3,6 +3,16 @@
 Get the latest installer from your Gumroad library: https://sparkgriddev.gumroad.com/l/nova
 To update, unzip the new installer and run "Install Nova" again. Your settings, licence key and trade history are kept.
 
+## 1.5.3 - 8 December 2026
+
+- Reliable restart: after an update, opening Nova always loads the new version, and reopening her while she is still closing no longer shows "can't reach this page".
+- Japanese: the romaji now sits right above each kanji word, and readings are more accurate.
+- Nova answers what you actually ask, whether you write in Japanese, in romaji or in English; only clear gold requests run the analysis.
+- Better conversation memory: she remembers more of the chat and understands follow-ups like "why?".
+- Faster first answer: Nova warms up her language models in the background when she starts.
+- News: the official US jobs and inflation calendar (BLS) works again, with a saved copy as backup; Fed event names are tidier.
+- Fixes: the avatar animation can no longer freeze, the journal lists trades in the right order, and the "Nova today" tile and the chat logo are no longer cut off.
+
 ## 1.5.2 - 7 December 2026
 
 - Faster voice: Nova understands what you say in about 5 seconds instead of 13.
