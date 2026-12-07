@@ -69,7 +69,7 @@ a{color:inherit}
   transition:transform var(--snap) var(--ease-out),box-shadow .25s,filter .2s;transform-origin:50% 100%}
 .btn:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(40,10,110,.35) inset,0 22px 40px -12px rgba(63,216,255,.8),0 8px 30px -8px rgba(211,92,255,.8)}
 .btn:active{transform:translateY(1px) scale(1.04,.9);transition-duration:70ms}              /* squash */
-.btn.pop{animation:stretch .42s var(--spring)}                                           /* stretch on release */
+.btn.bpop{animation:stretch .42s var(--spring)}                                           /* stretch on release */
 @keyframes rim{to{--ang:360deg}}
 @keyframes stretch{0%{transform:scale(1.04,.9)}45%{transform:scale(.97,1.06)}100%{transform:none}}
 .btn .tip{display:inline-block;width:18px;height:18px;transition:transform .2s var(--ease-out)}
@@ -772,7 +772,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--faint
   /* buttons: squash on press, stretch on release; Doherty: instant busy state on checkout links */
   document.addEventListener('pointerup', function(e){
     var b = e.target.closest && e.target.closest('.btn'); if (!b || reduce) return;
-    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    b.classList.remove('bpop'); void b.offsetWidth; b.classList.add('bpop');
   });
   document.querySelectorAll('.buy').forEach(function(a){
     a.addEventListener('click', function(){ a.dataset.label = a.textContent; a.classList.add('busy'); a.textContent = 'Opening checkout'; setTimeout(function(){ a.classList.remove('busy'); a.textContent = a.dataset.label; }, 4000); });
