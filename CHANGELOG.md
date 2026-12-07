@@ -3,6 +3,14 @@
 Get the latest installer from your Gumroad library: https://sparkgriddev.gumroad.com/l/nova
 To update, unzip the new installer and run "Install Nova" again. Your settings, licence key and trade history are kept.
 
+## 1.5.2 - 7 December 2026
+
+- Faster voice: Nova understands what you say in about 5 seconds instead of 13.
+- Voice in the chat: what you say to Nova and her spoken replies now appear in the chat box, just like typed messages.
+- History: a new History button in the chat reopens or deletes earlier conversations. New starts a fresh chat and keeps the old one in History. Conversations are kept on your PC only.
+- Journal times: each trade shows when Nova entered, when she took half profit, and when the trade closed, with how long it was held. The spreadsheet download has a Closed column.
+- The chat window no longer cuts off the close and Send buttons on smaller screens.
+
 ## 1.5.1 - 7 December 2026
 
 - Fixes Nova repeating the gold analysis aloud every 20 seconds after installing 1.5.
