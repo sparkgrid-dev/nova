@@ -900,5 +900,255 @@ if(d&&window.MutationObserver)new MutationObserver(up).observe(d,{attributes:tru
 b.addEventListener('click',()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'});
 const l=document.querySelector('.brand');if(l)setTimeout(()=>l.focus({preventScroll:true}),rm?0:700);});})();
 </script>
+<style id="gt-css">
+.gt-ring{position:fixed;z-index:90;left:0;top:0;width:0;height:0;border-radius:16px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 2px var(--gc,#3fd8ff),0 0 26px 2px var(--gc,#3fd8ff),0 0 0 200vmax rgba(3,6,22,.58);
+  transition:left .55s cubic-bezier(.2,.9,.25,1.15),top .55s cubic-bezier(.2,.9,.25,1.15),width .55s cubic-bezier(.2,.9,.25,1.15),height .55s cubic-bezier(.2,.9,.25,1.15),border-radius .4s,opacity .35s,box-shadow .4s}
+.gt-ring.on{opacity:1}
+.gt-ring.round{border-radius:50%}
+.gt-ring::after{content:"";position:absolute;inset:-8px;border-radius:inherit;border:2px solid var(--gc,#3fd8ff);opacity:0;animation:gtPulse 1.8s ease-out infinite}
+@keyframes gtPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.gt-hand{position:fixed;z-index:93;left:0;top:0;width:34px;height:34px;pointer-events:none;opacity:0;transform:translate(-4px,-2px);
+  transition:left .8s cubic-bezier(.3,.8,.25,1),top .8s cubic-bezier(.3,.8,.25,1),opacity .3s;filter:drop-shadow(0 0 8px var(--gc,#3fd8ff)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.gt-hand.on{opacity:1}
+.gt-hand svg{width:100%;height:100%;transition:transform .18s}
+.gt-hand.tap svg{transform:scale(.78)}
+.gt-hand i{position:absolute;left:2px;top:2px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--gc,#3fd8ff);opacity:0}
+.gt-hand.tap i{animation:gtTap .6s ease-out}
+@keyframes gtTap{0%{transform:scale(.4);opacity:1}100%{transform:scale(4.2);opacity:0}}
+.gt-bub{position:fixed;z-index:95;left:0;top:0;width:min(350px,calc(100vw - 24px));padding:16px 16px 12px;border-radius:18px;color:#eef2ff;
+  background:linear-gradient(160deg,rgba(28,34,78,.97),rgba(12,16,44,.97));box-shadow:0 0 0 1px rgba(160,180,255,.22),0 0 0 1.5px var(--gc,#3fd8ff) inset,0 24px 60px -12px rgba(0,0,0,.85),0 0 40px -10px var(--gc,#3fd8ff);
+  opacity:0;transform:translateY(8px) scale(.97);transition:left .55s cubic-bezier(.2,.9,.25,1.1),top .55s cubic-bezier(.2,.9,.25,1.1),opacity .3s,transform .3s;font-size:14px;line-height:1.5}
+.gt-bub.on{opacity:1;transform:none}
+.gt-bub .gt-k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gc,#3fd8ff);font-weight:800}
+.gt-bub .gt-x{all:unset;cursor:pointer;color:#aab3d8;font-size:11px;letter-spacing:.06em;text-transform:none;font-weight:600;padding:2px 6px;border-radius:6px}
+.gt-bub .gt-x:hover,.gt-bub .gt-x:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+.gt-bub h4{margin:6px 0 4px;font-size:17px;line-height:1.25;color:#fff}
+.gt-bub p{margin:0;min-height:3em;color:#cfd7f5;font-size:13.5px}
+.gt-bub p .gt-cur{display:inline-block;width:2px;height:1em;margin-left:1px;vertical-align:-2px;background:var(--gc,#3fd8ff);animation:gtBlink .8s steps(1) infinite}
+@keyframes gtBlink{50%{opacity:0}}
+.gt-bar{height:3px;margin:12px 0 10px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.gt-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gc,#3fd8ff),#fff)}
+.gt-nav{display:flex;align-items:center;gap:6px}
+.gt-nav button{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;color:#dfe6ff;background:rgba(255,255,255,.07);box-sizing:border-box}
+.gt-nav button:hover,.gt-nav button:focus-visible{background:rgba(255,255,255,.15);color:#fff}
+.gt-nav button:focus-visible{outline:2px solid var(--gc,#3fd8ff);outline-offset:2px}
+.gt-nav .gt-next{margin-left:auto;background:var(--gc,#3fd8ff);color:#06091f}
+.gt-nav .gt-next:hover,.gt-nav .gt-next:focus-visible{background:#fff;color:#06091f}
+.gt-nav button[disabled]{opacity:.35;cursor:default}
+.gt-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.gt-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.16)}
+.gt-dots i.done{background:rgba(127,230,255,.55)}.gt-dots i.now{background:var(--gc,#3fd8ff);box-shadow:0 0 8px var(--gc,#3fd8ff)}
+.gt-play{display:inline-flex;align-items:center;gap:10px;margin:-4px auto 18px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;color:#06091f;
+  background:linear-gradient(90deg,#3fd8ff,#8b5cff);box-shadow:0 0 24px -4px #3fd8ff}
+.gt-play:hover{filter:brightness(1.1)}.gt-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gt-play span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#06091f;color:#3fd8ff;font-size:10px}
+.gt-wrap{text-align:center}
+.gt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:720px){
+  .gt-bub{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;transition:opacity .3s,transform .3s}
+  .gt-hand{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gt-ring,.gt-hand,.gt-bub{transition:opacity .2s!important}
+  .gt-ring::after,.gt-hand.tap i{animation:none}
+}
+</style>
+<script id="gt-js">
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D = document;
+  function q(s, r){ return (r || D).querySelector(s); }
+  function wait(ms){ return reduce ? Math.min(ms, 150) : ms; }
+
+  /* ---- what the tour does on the page ---- */
+  function tab(id){ var t = D.getElementById(id); if (t && t.getAttribute('aria-selected') !== 'true') t.click(); }
+  function note(i){ var shot = D.getElementById('shot'), b = q('#tourview .note[data-i="' + i + '"]'); if (b && shot && shot.dataset.i !== String(i)) b.click(); }
+  function unzoom(){ var shot = D.getElementById('shot'); if (shot && shot.dataset.i) { var b = q('#tourview .note[data-i="' + shot.dataset.i + '"]'); if (b) b.click(); } }
+  function noteText(i){ var b = q('#tourview .note[data-i="' + i + '"]'); if (!b) return ['', '']; var t = b.querySelector('b').textContent; return [t, b.textContent.slice(t.length)]; }
+  function lang(l){ var b = q('.lang[data-l="' + l + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }
+  function trading(on){ var t = D.getElementById('ts'); if (t && t.classList.contains('on') !== on) t.click(); }
+  function yearly(y){ var b = D.getElementById('bill'); if (b && (b.getAttribute('aria-checked') === 'true') !== y) b.click(); }
+
+  var VIEW = [['t-map', 'Level map', '#3fd8ff'], ['t-acct', 'Your account', '#8b5cff'], ['t-jour', 'Journal', '#ff5cd1']];
+  var STEPS = [{
+    tag: 'Welcome', c: '#3fd8ff', el: function(){ return D.getElementById(innerWidth <= 720 ? 'stage' : 'screen'); },
+    title: 'Hi, I’m Nova. Let me show you around.',
+    text: 'This is my desk. I read gold (XAUUSD) from your MetaTrader 5 and explain every move I make. Sit back, the tour moves on its own.'
+  }];
+  VIEW.forEach(function(v){
+    for (var i = 0; i < 4; i++) (function(i){
+      STEPS.push({tag: v[1] + ' · ' + (i + 1) + ' of 4', c: v[2], round: true, scroll: '#tourview', anchor: function(){ return D.getElementById('shot'); },
+        enter: function(s){ tab(v[0]); var n = noteText(i); s.title = n[0]; s.text = n[1]; s.later(function(){ note(i); s.tap(); }, 650); },
+        el: function(){ return q('#tourview .spot[data-i="' + i + '"]'); }});
+    })(i);
+  });
+  STEPS.push({tag: 'You stay in control', c: '#3df5a5', el: function(){ return D.getElementById('ts'); },
+    title: 'One button starts and stops her trading',
+    text: 'Watch: I just switched trading off. Nova keeps watching and explaining, but places no new trades until you switch it back on.',
+    enter: function(s){ s.later(function(){ trading(false); s.tap(); }, 1300); },
+    leave: function(){ trading(true); }});
+  STEPS.push({tag: 'Talk to her', c: '#f5c66b', el: function(){ return q('#talk .chatwin') || q('#talk'); },
+    box: function(){ var a = q('#talk .langs'), b = D.getElementById('mHer2'); if (!a || !b) return null; var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return innerWidth <= 720 ? {top: rb.top - 160, height: rb.bottom - rb.top + 170} : {top: ra.top, height: rb.bottom - ra.top}; },
+    title: 'Ask anything, in 32 languages',
+    text: 'Type or just talk. Watch her answer switch to Filipino, Arabic and Spanish, with the numbers kept exactly as MT5 shows them.',
+    enter: function(s){ ['fil', 'ar', 'es'].forEach(function(l, k){ s.later(function(){ lang(l); s.tap(q('.lang[data-l="' + l + '"]')); }, 900 + k * 1900); }); },
+    leave: function(){ lang('en'); }});
+  function plans(){ var p = q('#pricing .plan'); return (p && p.parentElement) || q('#pricing'); }
+  STEPS.push({tag: 'Pricing', c: '#8b5cff', el: function(){ return D.getElementById('bill'); }, anchor: plans,
+    box: function(){ var a = D.getElementById('bill').getBoundingClientRect(), b = plans().getBoundingClientRect(); return {top: a.top - 20, height: b.bottom - a.top + 20}; },
+    title: 'Pay monthly, or yearly and save',
+    text: 'Yearly billing gives you 2 months free. Watch the prices change. You can cancel anytime.',
+    enter: function(s){ s.later(function(){ yearly(true); s.tap(); }, 1200); },
+    leave: function(){ yearly(false); }});
+  STEPS.push({tag: 'Your next step', c: '#3fd8ff', last: true, el: function(){ var p = q('#pricing .plan'); return (p && p.parentElement) || q('#pricing'); },
+    enter: function(s){ var b = D.querySelectorAll('#pricing .buy'); s.point(b[b.length - 1]); },
+    title: 'Ready to meet Nova?',
+    text: 'Standard gives you the level map, journal, chat and voice. Pro adds auto-trading on demo and real accounts. That’s the tour!'});
+
+  /* ---- tour engine ---- */
+  var ui = null, at = -1, elapsed = 0, dur = 6000, paused = false, hover = false, last = 0, raf = 0, timers = [], typed = 0, opener = null, cur = null;
+  function build(){
+    var ring = D.createElement('div'); ring.className = 'gt-ring';
+    var hand = D.createElement('div'); hand.className = 'gt-hand'; hand.setAttribute('aria-hidden', 'true');
+    hand.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M5 2.5l13.5 11.2-6.1.6 3.6 7.1-2.7 1.3-3.5-7.1L5 19.8z" fill="#fff" stroke="#06091f" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+    var bub = D.createElement('div'); bub.className = 'gt-bub'; bub.setAttribute('role', 'dialog'); bub.setAttribute('aria-label', 'Guided tour of Nova');
+    bub.innerHTML = '<div class="gt-k"><span class="gt-tag"></span><button type="button" class="gt-x">Skip tour ✕</button></div>' +
+      '<h4></h4><p aria-hidden="true"></p><span class="gt-sr" aria-live="polite"></span><div class="gt-bar"><b></b></div>' +
+      '<div class="gt-nav"><button type="button" class="gt-back" aria-label="Previous step">‹ Back</button>' +
+      '<button type="button" class="gt-pause" aria-label="Pause the tour">❚❚</button>' +
+      '<button type="button" class="gt-next">Next ›</button></div><div class="gt-dots" aria-hidden="true">' + STEPS.map(function(){ return '<i></i>'; }).join('') + '</div>';
+    [ring, hand, bub].forEach(function(e){ D.body.appendChild(e); });
+    bub.querySelector('.gt-x').onclick = stop;
+    bub.querySelector('.gt-back').onclick = function(){ go(at - 1); };
+    bub.querySelector('.gt-next').onclick = function(){ if (at >= STEPS.length - 1) stop(); else go(at + 1); };
+    bub.querySelector('.gt-pause').onclick = function(){ setPaused(!paused); };
+    bub.addEventListener('pointermove', function(){ hover = true; });  /* only a real move pauses it, not a card appearing under a still mouse */
+    bub.addEventListener('pointerleave', function(){ hover = false; });
+    return {ring: ring, hand: hand, bub: bub};
+  }
+  function setPaused(p){
+    paused = p; var b = ui.bub.querySelector('.gt-pause');
+    b.textContent = p ? '▶ Play' : '❚❚'; b.setAttribute('aria-label', p ? 'Play the tour' : 'Pause the tour');
+  }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function go(n){
+    if (n < 0 || n >= STEPS.length) return;
+    clearTimers();
+    if (cur && cur.leave) cur.leave();
+    at = n; cur = STEPS[n]; elapsed = 0; typed = 0; ui.hand.__tapEl = null;
+    cur.later = function(fn, ms){ timers.push(setTimeout(fn, wait(ms))); };
+    cur.point = function(el){ ui.hand.__tapEl = el || null; };
+    cur.tap = function(el){ ui.hand.__tapEl = el || null; ui.hand.classList.remove('tap'); void ui.hand.offsetWidth; ui.hand.classList.add('tap'); };
+    if (cur.enter) cur.enter(cur);
+    dur = Math.min(11000, Math.max(5200, 2600 + (cur.text || '').length * 42));
+    if (cur.tag === 'Talk to her') dur = Math.max(dur, 7800);
+    var B = ui.bub;
+    B.style.setProperty('--gc', cur.c); ui.ring.style.setProperty('--gc', cur.c); ui.hand.style.setProperty('--gc', cur.c);
+    B.querySelector('.gt-tag').textContent = 'Step ' + (n + 1) + ' of ' + STEPS.length + ' · ' + cur.tag;
+    B.querySelector('h4').textContent = cur.title;
+    B.querySelector('.gt-sr').textContent = cur.title + '. ' + cur.text;
+    B.querySelector('.gt-back').disabled = n === 0;
+    B.querySelector('.gt-next').textContent = cur.last ? 'Finish ✓' : 'Next ›';
+    [].forEach.call(B.querySelectorAll('.gt-dots i'), function(d, k){ d.className = k < n ? 'done' : k === n ? 'now' : ''; });
+    ui.ring.classList.toggle('round', !!cur.round);
+    B.classList.remove('on'); void B.offsetWidth; B.classList.add('on');
+    scrollTo(cur.box ? cur.box() : cur.scroll ? q(cur.scroll) : cur.el());
+  }
+  /* scroll the page (never sideways) so the part sits in the free space; on phones the tour card covers the bottom */
+  function scrollTo(el){
+    if (D.body.scrollLeft) D.body.scrollLeft = 0;
+    if (!el) return;
+    var r = el.getBoundingClientRect ? el.getBoundingClientRect() : el, top = 70, free = innerHeight - top - (innerWidth <= 720 ? ui.bub.offsetHeight + 24 : 0);
+    var y = r.height > free ? scrollY + r.top - top - 10 : scrollY + r.top + r.height / 2 - (top + free / 2);
+    window.scrollTo({top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth'});
+  }
+  function place(){
+    if (!cur) return;
+    var el = cur.el(); if (!el) return;
+    var r = el.getBoundingClientRect(), pad = 10, x, y, w, h;
+    if (cur.round) { var s = 64, cx = r.left + r.width / 2, cy = r.top + r.height / 2; x = cx - s / 2; y = cy - s / 2; w = h = s; }
+    else { x = r.left - pad; y = r.top - pad; w = r.width + pad * 2; h = r.height + pad * 2; }
+    var R = ui.ring.style; R.left = x + 'px'; R.top = y + 'px'; R.width = w + 'px'; R.height = h + 'px'; ui.ring.classList.add('on');
+    var tapEl = ui.hand.__tapEl, hr = tapEl ? tapEl.getBoundingClientRect() : null;
+    var hx = hr ? hr.left + hr.width * .55 : x + w * (cur.round ? .62 : .5), hy = hr ? hr.top + hr.height * .6 : y + h * (cur.round ? .62 : .55);
+    ui.hand.style.left = hx + 'px'; ui.hand.style.top = hy + 'px'; ui.hand.classList.add('on');
+    if (D.body.scrollLeft) D.body.scrollLeft = 0;
+    if (innerWidth <= 720) return;
+    if (cur.anchor) { var ar = cur.anchor().getBoundingClientRect(); x = ar.left; y = ar.top; w = ar.width; h = ar.height; }
+    var B = ui.bub, bw = B.offsetWidth, bh = B.offsetHeight, gap = 22, vw = innerWidth, vh = innerHeight, bx, by;
+    if (x + w + gap + bw < vw - 12) { bx = x + w + gap; by = y + h / 2 - bh / 2; }
+    else if (x - gap - bw > 12) { bx = x - gap - bw; by = y + h / 2 - bh / 2; }
+    else if (y + h + gap + bh < vh - 12) { bx = x + w / 2 - bw / 2; by = y + h + gap; }
+    else { bx = x + w / 2 - bw / 2; by = y - gap - bh; }
+    bx = Math.max(12, Math.min(vw - bw - 12, bx)); by = Math.max(12, Math.min(vh - bh - 12, by));
+    B.style.left = bx + 'px'; B.style.top = by + 'px';
+  }
+  function frame(){
+    var t = performance.now();
+    var dt = last ? Math.min(100, t - last) : 0; last = t;
+    if (!cur) return;
+    var txt = cur.text || '', p = ui.bub.querySelector('p');
+    if (typed < txt.length) {
+      typed = reduce ? txt.length : Math.min(txt.length, typed + dt * .09);
+      p.innerHTML = '';
+      p.appendChild(D.createTextNode(txt.slice(0, Math.floor(typed))));
+      if (typed < txt.length) { var c = D.createElement('span'); c.className = 'gt-cur'; p.appendChild(c); }
+    }
+    if (!paused && !hover && !D.hidden && !cur.last) {
+      elapsed += dt;
+      if (elapsed >= dur) { go(at + 1); return; }
+    }
+    ui.bub.querySelector('.gt-bar b').style.width = (cur.last ? 100 : Math.min(100, elapsed / dur * 100)) + '%';
+    place();
+  }
+  function onKey(e){
+    if (!cur) return;
+    if (e.key === 'Escape') { e.preventDefault(); stop(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); if (at < STEPS.length - 1) go(at + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+  }
+  function onPageClick(e){ if (cur && e.target.closest && e.target.closest('.buy')) stop(); }
+  function onUserScroll(){ if (cur && !paused) setPaused(true); }
+  function start(from){
+    if (cur) return;
+    opener = from || D.activeElement;
+    ui = build(); paused = false; hover = false; last = 0;
+    D.addEventListener('keydown', onKey); D.addEventListener('click', onPageClick, true);
+    addEventListener('wheel', onUserScroll, {passive: true});
+    addEventListener('touchmove', onUserScroll, {passive: true});
+    go(0);
+    raf = setInterval(frame, 33);  /* a steady clock: keeps the card in step even where animation frames are throttled */
+    setTimeout(function(){ if (ui) ui.bub.querySelector('.gt-next').focus({preventScroll: true}); }, 50);
+  }
+  function stop(){
+    if (!ui) return;
+    clearTimers(); clearInterval(raf);
+    if (cur && cur.leave) cur.leave();
+    cur = null; at = -1;
+    unzoom(); tab('t-map'); trading(true); lang('en'); yearly(false);
+    D.removeEventListener('keydown', onKey); D.removeEventListener('click', onPageClick, true);
+    removeEventListener('wheel', onUserScroll); removeEventListener('touchmove', onUserScroll);
+    var u = ui; ui = null;
+    [u.ring, u.hand, u.bub].forEach(function(e){ e.classList.remove('on'); });
+    setTimeout(function(){ [u.ring, u.hand, u.bub].forEach(function(e){ e.remove(); }); }, 350);
+    if (opener && opener.focus) opener.focus({preventScroll: true});
+  }
+
+  /* ---- entry points: "Take the tour" plays it; the tour section gets a Play button ---- */
+  D.querySelectorAll('a.btn[href="#tour"]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); start(a); });
+  });
+  var intro = q('#tour .intro');
+  if (intro) {
+    var w = D.createElement('div'); w.className = 'gt-wrap';
+    w.innerHTML = '<button type="button" class="gt-play"><span aria-hidden="true">▶</span>Play the guided tour</button>';
+    intro.after(w);
+    w.querySelector('button').addEventListener('click', function(e){ start(e.currentTarget); });
+  }
+  window.NovaTour = {start: start, stop: stop};
+})();
+</script>
 </body>
 </html>
