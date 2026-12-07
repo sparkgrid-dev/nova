@@ -3,6 +3,12 @@
 Get the latest installer from your Gumroad library: https://sparkgriddev.gumroad.com/l/nova
 To update, unzip the new installer and run "Install Nova" again. Your settings, licence key and trade history are kept.
 
+## 1.5.4 - 8 December 2026
+
+- "Why no trade today" is shorter: the top 3 reasons show, and the rest open with "Show more reasons". Similar reasons are grouped into one line with a total, and no reason is cut off mid-sentence. The three columns line up evenly.
+- The chat subtitle ("Ask anything · voice replies") is shown in full.
+- If another program is using Nova's address (127.0.0.1:8765), Nova now names that program and offers to close it, instead of only saying "Nova stopped while starting".
+
 ## 1.5.3 - 8 December 2026
 
 - Reliable restart: after an update, opening Nova always loads the new version, and reopening her while she is still closing no longer shows "can't reach this page".
