@@ -11,6 +11,9 @@ To update, unzip the new installer and run "Install Nova" again. Your settings, 
 - Journal times: each trade shows when Nova entered, when she took half profit, and when the trade closed, with how long it was held. The spreadsheet download has a Closed column.
 - The chat window no longer cuts off the close and Send buttons on smaller screens.
 - Better chat in other languages: Nova answers in the language's own script (Japanese, Korean, Arabic...) instead of romaji or English glosses. For good quality, Setup offers a multilingual model (gemma3:4b, about 3 GB). Already installed? Open Command Prompt and type: ollama pull gemma3:4b
+- Japanese learner view: every Japanese sentence in the chat shows its romaji above and its English meaning below. Readings come from the pykakasi dictionary (installed by Setup). Nova reads only the Japanese aloud.
+- "Analyze gold" now works when asked in Japanese, Chinese or Korean.
+- General questions such as "What does a stop loss do?" now get a real answer instead of the live gold analysis. Anything about prices, levels or "now" still comes from MT5.
 
 ## 1.5.1 - 7 December 2026
 
