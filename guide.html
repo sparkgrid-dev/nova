@@ -546,7 +546,7 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
     <div class="glass card"><h3>Demo or real</h3><p>Her dashboard always shows which one you are on. Real accounts use stricter limits, shown below.</p></div>
     <div class="glass card"><h3>Account template</h3><p>In the trading status panel. Shows what her smallest trade risks on your balance. The lot size adapts to your balance and stops are never made smaller.</p></div>
     <div class="glass card"><h3>Strategies</h3><p>Also in the trading status panel. Switch each strategy on or off for your account. Trend pullback is on by default. Nova never trades a strategy you switched off; when one proves itself on your demo account, she suggests it instead.</p></div>
-    <div class="glass card"><h3>Journal</h3><p>Every trade she placed in MT5 with the real profit or loss. Switch to <b>Advanced</b> for the trade calendar, monthly results, and results by strategy, session and order flow. Click any day to see its trades.</p></div>
+    <div class="glass card"><h3>Journal</h3><p>Every trade she placed in MT5 with the real profit or loss. Open a trade to see when she entered, took half profit and closed it. Switch to <b>Advanced</b> for the trade calendar, monthly results, and results by strategy, session and order flow. Click any day to see its trades.</p></div>
     <div class="glass card"><h3>Backtest</h3><p>Double-click <b>Run Nova backtest</b> in Nova's folder. The report opens in your browser and stays at <code>127.0.0.1:8765/backtest</code>.</p></div>
     <div class="glass card"><h3>Phone access</h3><p>Start menu &gt; Nova &gt; <b>Nova phone access</b> shows an address and PIN. Open it on a phone on the same Wi-Fi to watch her dashboard.</p></div>
   </div>
@@ -568,9 +568,9 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
 <section id="talk" class="gs">
   <h2>Chat, voice and languages</h2>
   <div class="cards">
-    <div class="glass card"><h3>Chat</h3><p>Open the chat box and ask anything: why she is waiting, what a term means, or any general question. Chat needs Ollama, which the installer offers.</p></div>
+    <div class="glass card"><h3>Chat</h3><p>Open the chat box and ask anything: why she is waiting, what a term means, or any general question. Chat needs Ollama, which the installer offers. What you say by voice, and her spoken replies, appear in the chat too. Press <b>History</b> to reopen or delete earlier chats, or <b>New</b> to start a fresh one; chats stay on your PC.</p></div>
     <div class="glass card"><h3>Voice</h3><p>Choose the mic mode in Settings: <b>press the mic button</b> (default), or <b>always listening</b> for her name, "Nova". Her speech recognition runs on your PC; the first use downloads its model once.</p></div>
-    <div class="glass card"><h3>32 languages</h3><p>Pick a language in Settings and she replies and speaks in it. Her spoken voice needs internet. You can change its speed and volume, or turn spoken replies off.</p></div>
+    <div class="glass card"><h3>32 languages</h3><p>Pick a language in Settings and she replies and speaks in it. Her spoken voice needs internet. You can change its speed and volume, or turn spoken replies off. You can write to her in the language, in romaji or in English. In <b>Japanese</b> each sentence shows its reading (romaji) above the kanji and the English meaning below, and she reads only the Japanese aloud. For the best quality in languages other than English, let Setup install the multilingual model (about 3 GB).</p></div>
     <div class="glass card"><h3>Help and glossary</h3><p>Press the <span class="keyhint">?</span> icon on her dashboard for plain explanations of terms like R, profit factor, drawdown, ATR and RSI.</p></div>
   </div>
 </section>
@@ -594,7 +594,7 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
     <li><h3>Download the new installer</h3><p>From your Gumroad library, then unzip it.</p></li>
     <li><h3>Close Nova</h3><p>Close her window first. MetaTrader 5 can stay open.</p></li>
     <li><h3>Run "Install Nova" again</h3><p>Your journal and settings are kept.</p></li>
-    <li><h3>Open Nova</h3><p>Always restart her after an update. If a button says <b>Restart Nova</b>, the old version is still running.</p></li>
+    <li><h3>Open Nova</h3><p>Open her from the Desktop. Since 1.5.3 she restarts by herself to load the new version. If a button ever says <b>Restart Nova</b>, close her window, wait a few seconds and open her again.</p></li>
   </ol>
 </section>
 
@@ -604,7 +604,7 @@ tbody th{color:#fff;font-weight:600}td{color:var(--soft)}
     <details class="glass"><summary>Nova says my licence key was not found<i aria-hidden="true">+</i></summary><div class="a">Copy the key again from your Gumroad receipt or library, including all four groups, and paste it without extra spaces. If your membership ended or a payment failed, renew it or update your card on Gumroad, then press <b>Check licence again</b>.</div></details>
     <details class="glass"><summary>I upgraded to Pro but she still says Standard<i aria-hidden="true">+</i></summary><div class="a">Click <b>Auto-trading: Pro</b> at the top of the dashboard, then <b>I upgraded: check again</b>. Nova also re-checks your licence by herself about twice a day.</div></details>
     <details class="glass"><summary>She never trades on my real account<i aria-hidden="true">+</i></summary><div class="a">Check the <b>account template</b> in the trading status panel. On a standard account, gold's smallest trade (0.01 lot) risks the whole stop distance, usually $35–80, so on a small balance she skips her trades rather than risk too much. Use a <b>micro or Ultra Low Micro</b> account for balances under $5,000, or a standard account with $5,000 or more. Also remember that real accounts only trade strategies approved on demo, so trades are less frequent than on demo.</div></details>
-    <details class="glass"><summary>A button says "Restart Nova", or I see "Unexpected token"<i aria-hidden="true">+</i></summary><div class="a">Nova was updated but the old version is still running. Close her window completely and open Nova again from the Desktop.</div></details>
+    <details class="glass"><summary>A button says "Restart Nova", or I see "Unexpected token"<i aria-hidden="true">+</i></summary><div class="a">Nova was updated but the old version is still running. Close her window, wait a few seconds and open Nova again from the Desktop; since 1.5.3 she then restarts by herself with the new version.</div></details>
     <details class="glass"><summary>She says MetaTrader 5 is not connected<i aria-hidden="true">+</i></summary><div class="a">Open MetaTrader 5, log in to your account and check that <b>Algo Trading</b> is green. Then close Nova and open her again.</div></details>
     <details class="glass"><summary>She hasn't placed any trades<i aria-hidden="true">+</i></summary><div class="a">This is often normal. She waits until every check passes, which can take hours or days. Also check that:<ul><li>trading is started (the button at the top says <b>Stop trading</b>)</li><li>Algo Trading is green in MT5</li><li>she has not hit her daily loss limit</li><li>no big news event is close (she stays out around news)</li><li>the spread is normal (it widens at night and around news)</li></ul></div></details>
     <details class="glass"><summary>The chat does not answer<i aria-hidden="true">+</i></summary><div class="a">Her chat brain, Ollama, is missing or not running. Install it from <b>ollama.com</b>, open Command Prompt and type <code>ollama pull llama3.2</code>, then restart Nova. Everything else works without it.</div></details>
