@@ -3,6 +3,10 @@
 Get the latest installer from your Gumroad library: https://sparkgriddev.gumroad.com/l/nova
 To update, unzip the new installer and run "Install Nova" again. Your settings, licence key and trade history are kept.
 
+## 1.5.1 - 7 December 2026
+
+- Fixes Nova repeating the gold analysis aloud every 20 seconds after installing 1.5.
+
 ## 1.5 - 7 December 2026
 
 - Strategy switches: in Trading status, turn each strategy on or off for your account. Trend pullback is on by default. A strategy you switch off is never traded, even after it proves itself on demo; Nova suggests it instead.
