@@ -10,6 +10,7 @@ To update, unzip the new installer and run "Install Nova" again. Your settings, 
 - History: a new History button in the chat reopens or deletes earlier conversations. New starts a fresh chat and keeps the old one in History. Conversations are kept on your PC only.
 - Journal times: each trade shows when Nova entered, when she took half profit, and when the trade closed, with how long it was held. The spreadsheet download has a Closed column.
 - The chat window no longer cuts off the close and Send buttons on smaller screens.
+- Better chat in other languages: Nova answers in the language's own script (Japanese, Korean, Arabic...) instead of romaji or English glosses. For good quality, Setup offers a multilingual model (gemma3:4b, about 3 GB). Already installed? Open Command Prompt and type: ollama pull gemma3:4b
 
 ## 1.5.1 - 7 December 2026
 
