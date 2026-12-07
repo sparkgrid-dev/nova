@@ -9,6 +9,7 @@ To update, unzip the new installer and run "Install Nova" again. Your settings, 
 - One trade per idea: Nova no longer opens several trades of the same strategy in the same direction at once.
 - Cooldown: after a trade is stopped out or closed early because its setup failed, Nova waits 60 minutes before taking that strategy in that direction again.
 - No chasing: Nova skips a market entry when price has already moved more than 1.5x the stop distance in the trade's direction during the last hour.
+- Voice fix: the mic no longer gets stuck on "Voice is starting". Nova uses your Windows default microphone, and tells you if none can be opened.
 - Note for results tracking: these entry rules apply to trades placed from 7 December 2026 onwards, so compare results before and after this date separately.
 
 ## 1.4.1 - 7 December 2026
